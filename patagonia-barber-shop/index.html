@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Patagonia Barber shop (demo)</title>
+<style>
+:root{--fondo:#2a2320;--tinta:#fff;--ac:#a8611c;--acT:#fff;--sec:#4c3b30;--claro:#ece5de;--papel:#f5f6f4;--txt:#1e2628;--gris:#59656a;--linea:#d3dadb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--papel);color:var(--txt);font:17px/1.55 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+h1,h2{font-family:Rockwell,"Roboto Slab","Bookman Old Style",Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:18px}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
+.demo{background:#ffe9a8;color:#3a2f00;font-size:14px;text-align:center;padding:8px 16px}
+.hero{background:var(--fondo);color:var(--tinta)}
+.hero .w{padding-top:24px;padding-bottom:48px}
+.marca{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap}
+.marca b{font-size:1.1rem}
+.hg{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center;margin-top:36px}
+.hero h1{font-size:clamp(2.2rem,6.4vw,4rem)}
+.hero p{max-width:42ch;margin:16px 0 24px;font-size:1.08rem}
+.hg svg{width:100%;max-height:330px}
+.btn{display:inline-block;background:var(--ac);color:var(--acT);border:0;border-radius:6px;padding:14px 22px;font-family:inherit;font-size:17px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer}
+.btn:hover{filter:brightness(.92)}
+:focus-visible{outline:3px solid #d18b00;outline-offset:3px}
+section{padding:52px 0}
+.cols{display:grid;grid-template-columns:1.6fr 1fr;gap:36px;align-items:start}
+.ops{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.ops label{position:relative;cursor:pointer}
+.ops input{position:absolute;opacity:0;inset:0}
+.ops span{display:block;border:1px solid #98a5aa;border-radius:6px;padding:9px 13px;background:#fff}
+.ops input:checked+span{background:var(--sec);border-color:var(--sec);color:#fff}
+.ops input:focus-visible+span{outline:3px solid #d18b00;outline-offset:2px}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:16px}
+.prod{background:#fff;border-radius:8px;overflow:hidden;display:flex;flex-direction:column}
+.prod[hidden]{display:none}
+.prod .im{background:var(--claro);display:grid;place-items:center;height:150px}
+.prod svg{height:112px;width:112px}
+.prod .tx{padding:13px 14px 15px;display:flex;flex-direction:column;flex:1}
+.prod h3{margin:0;font-size:1rem;line-height:1.3}
+.prod small{color:var(--gris);margin-bottom:8px}
+.prod .pr{font-size:1.15rem;font-weight:600;margin-top:auto}
+.prod button{margin-top:10px;border:1px solid var(--sec);background:#fff;color:var(--sec);border-radius:6px;padding:9px;font:inherit;font-weight:600;cursor:pointer}
+.prod button:hover{background:var(--sec);color:#fff}
+.caja{background:#fff;border-radius:8px;padding:20px;position:sticky;top:14px}
+.caja h2{font-size:1.35rem;margin-bottom:12px}
+.it{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--linea);font-size:15px}
+.it div{display:flex;align-items:center;gap:7px}
+.it button{width:30px;height:30px;border:1px solid #98a5aa;background:#fff;border-radius:5px;font:inherit;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-size:1.2rem;font-weight:600;margin:14px 0}
+.campo{display:block;font-weight:600;font-size:15px;margin-bottom:12px}
+.campo input,.campo select{display:block;width:100%;margin-top:4px;padding:10px;border:1px solid #98a5aa;border-radius:6px;font:inherit;background:#fff}
+.caja .btn{width:100%}
+.nota{font-size:14px;color:var(--gris);margin:12px 0 0}
+#error{color:#a3231c;font-weight:600;margin:10px 0 0}#error:empty{display:none}
+.serv label{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--linea);cursor:pointer}
+.serv small{display:block;color:var(--gris)}
+.serv input{width:20px;height:20px;accent-color:var(--sec)}
+.sub{font-weight:600;margin:24px 0 10px}
+.fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fotos div{background:var(--claro);border-radius:8px;padding:22px 12px;text-align:center;color:var(--gris);font-size:15px}
+.fotos svg{height:110px;width:110px;display:block;margin:0 auto 8px}
+.datos{background:var(--sec);color:#fff}
+.datos .w{display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.datos h2{font-size:1.3rem;margin-bottom:10px}
+.datos p{margin:0 0 8px}.datos a{color:#fff}
+@media(max-width:800px){.cols,.datos .w{grid-template-columns:1fr}.caja{position:static}.hg{grid-template-columns:1fr;gap:8px;margin-top:26px}.hg svg{max-height:200px}.prods{grid-template-columns:1fr 1fr;gap:12px}section{padding:38px 0}.prod .im{height:120px}.prod svg{height:92px}}
+@media(max-width:420px){.fotos{gap:8px}.fotos svg{height:70px;width:70px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<meta property="og:title" content="Patagonia Barber shop (demo)">
+<meta property="og:description" content="Muestra de cómo podría verse su página. No es la página oficial.">
+<meta property="og:url" content="https://lautimesa24.github.io/patagonia-barber-shop/">
+<meta property="og:image" content="https://lautimesa24.github.io/patagonia-barber-shop/vista.jpg">
+</head>
+<body>
+<div class="demo" id="demo"></div>
+<header class="hero"><div class="w">
+  <div class="marca"><b id="nombre"></b><span id="google"></span></div>
+  <div class="hg"><div><h1 id="titular"></h1><p id="bajada"></p><a class="btn" href="#pedir" id="cta"></a></div><div id="arte" aria-hidden="true"></div></div>
+</div></header>
+<main>
+<section id="pedir"><div class="w"><h2 id="tit2"></h2><form class="cols" id="form" novalidate><div id="izq"></div><aside class="caja"><h2 id="titCaja"></h2><div id="items" aria-live="polite"></div><div class="total"><span>Total</span><span id="total"></span></div><div id="campos"></div><button class="btn" type="submit" id="enviar"></button><p id="error" role="alert"></p><p class="nota">Se abre WhatsApp con el mensaje ya escrito. Queda confirmado cuando el local responde.</p></aside></form></div></section>
+<section id="galeria" hidden style="padding-top:0"><div class="w"><h2>Trabajos</h2><div class="fotos" id="fotos"></div></div></section>
+<section class="datos"><div class="w">
+  <div><h2>Dónde estamos</h2><p id="dir"></p><p><a id="mapa" target="_blank" rel="noopener">Ver en Google Maps</a></p></div>
+  <div><h2>Horarios</h2><p>Lunes a viernes, 10 a 20<br>Sábado, 10 a 14</p><p>(de ejemplo)</p></div>
+  <div><h2>Medios de pago</h2><p>Efectivo, transferencia, débito, crédito y Mercado Pago</p><p>(de ejemplo)</p></div>
+</div></section>
+</main>
+<script>
+const WHATSAPP = ""; // vacío en la demo: no le llegan pedidos de prueba al local
+const D = {"nombre": "Patagonia Barber shop", "puntaje": "4,9", "opiniones": 102, "titular": "Elegí tu corte y reservá en un minuto", "bajada": "Mirá los precios, elegí el día y pedí el turno sin llamar.", "arte": "poste", "dir": "Morales y Tiscornia", "mapa": "https://www.google.com/maps/place/x/data=!4m2!3m1!1s0x961a7b7a38c40587:0x4d4663348c1ddc6f", "tipo": "turnos", "taller": false, "items": [{"n": "Corte", "d": "40 minutos", "p": 15000, "i": null, "c": null}, {"n": "Barba", "d": "Perfilado, 30 minutos", "p": 10000, "i": null, "c": null}, {"n": "Corte de niño", "d": "Hasta 10 años", "p": 12000, "i": null, "c": null}, {"n": "Color", "d": "Según el largo", "p": null, "i": null, "c": null}], "campos": [], "galeria": [["tijera2", "Fotos de tus cortes"], ["peine", "Fotos de barbas"], ["secador", "Fotos del local"]]};
+const I = {"peine": "<path fill=\"var(--sec)\" d=\"M14 34h92v20H14z\"/><path d=\"M20 54v32M30 54v32M40 54v32M50 54v32M60 54v32M70 54v32M80 54v32M90 54v32M100 54v32\" stroke=\"var(--ac)\" stroke-width=\"5\"/>", "poste": "<path fill=\"var(--ac)\" d=\"M40 8h40v12H40zM40 100h40v12H40z\"/><path fill=\"#fff\" d=\"M44 20h32v80H44z\"/><path fill=\"var(--ac)\" d=\"M44 40l32-18v12L44 52zM44 70l32-18v12L44 82zM44 98l32-16v12l-10 6H44z\"/><path d=\"M44 55l32-18v5L44 60zM44 85l32-18v5L44 90z\" fill=\"#2f6f95\"/>", "secador": "<path fill=\"var(--sec)\" d=\"M16 26h54c26 0 26 40 0 40H16z\"/><path fill=\"var(--ac)\" d=\"M46 66h20l8 42H54z\"/><circle fill=\"#fff\" cx=\"66\" cy=\"46\" r=\"10\"/>", "tijera2": "<path d=\"M36 14l44 66M84 14L40 80\" stroke=\"var(--sec)\" stroke-width=\"9\" stroke-linecap=\"round\"/><circle cx=\"34\" cy=\"92\" r=\"14\" fill=\"none\" stroke=\"var(--ac)\" stroke-width=\"8\"/><circle cx=\"86\" cy=\"92\" r=\"14\" fill=\"none\" stroke=\"var(--ac)\" stroke-width=\"8\"/>"};
+const $ = id => document.getElementById(id), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pesos = n => "$" + n.toLocaleString("es-AR");
+const svg = k => `<svg viewBox="0 0 120 120" aria-hidden="true">${I[k]}</svg>`;
+$("demo").textContent = `Demo: así podría verse la página de ${D.nombre}. No es su página oficial. Productos, precios, horarios y pagos son de ejemplo.`;
+$("nombre").textContent = D.nombre; $("google").textContent = `${D.puntaje} de 5 en Google, ${D.opiniones} opiniones`;
+$("titular").textContent = D.titular; $("bajada").textContent = D.bajada; $("arte").innerHTML = svg(D.arte);
+$("dir").textContent = D.dir + ", San Carlos de Bariloche"; $("mapa").href = D.mapa;
+const cat = D.tipo === "catalogo";
+$("cta").textContent = cat ? "Ver productos" : "Pedir turno";
+$("tit2").textContent = cat ? "Productos" : D.taller ? "Servicios" : "Precios y turnos";
+$("titCaja").textContent = cat ? "Tu pedido" : "Tu turno";
+$("enviar").textContent = cat ? "Enviar pedido por WhatsApp" : "Pedir turno por WhatsApp";
+const radios = (n, xs) => `<div class="ops">${xs.map((x,i)=>`<label><input type="radio" name="${n}" value="${esc(x)}" ${i?"":"checked"}><span>${esc(x)}</span></label>`).join("")}</div>`;
+const val = n => (document.querySelector(`input[name=${n}]:checked`)||{}).value;
+const cant = {};
+if (cat) {
+  $("izq").innerHTML = radios("cat", ["Todo", ...new Set(D.items.map(p=>p.c))]) + `<div class="prods">` + D.items.map((p,i)=>`<article class="prod" data-c="${esc(p.c)}"><div class="im">${svg(p.i)}</div><div class="tx"><h3>${esc(p.n)}</h3><small>${esc(p.d)}</small><span class="pr">${pesos(p.p)}</span><button type="button" data-mas="${i}" aria-label="Agregar ${esc(p.n)}">Agregar</button></div></article>`).join("") + `</div>`;
+} else {
+  const dias = [], hoy = new Date(Date.now()-3*36e5), N = ["dom","lun","mar","mié","jue","vie","sáb"];
+  for (let i=1; dias.length<5; i++){ const d = new Date(+hoy+i*864e5), f = d.getUTCDate()+"/"+(d.getUTCMonth()+1); if (d.getUTCDay() && !["25/12","1/1"].includes(f)) dias.push(N[d.getUTCDay()]+" "+f); }
+  $("izq").innerHTML = `<div class="serv">${D.items.map((p,i)=>`<label><input type="checkbox" value="${i}" ${i?"":"checked"}><span>${esc(p.n)}<small>${esc(p.d)}</small></span><b>${p.p?pesos(p.p):"A presupuestar"}</b></label>`).join("")}</div><p class="sub">¿Qué día?</p>${radios("dia",dias)}<p class="sub">¿En qué momento?</p>${radios("hora",["A la mañana","Al mediodía","A la tarde"])}`;
+  $("galeria").hidden = false; $("fotos").innerHTML = D.galeria.map(g=>`<div>${svg(g[0])}${esc(g[1])}</div>`).join("");
+}
+$("campos").innerHTML = (cat ? `<label class="campo">Entrega<select name="Entrega"><option>Retiro en el local</option><option>Envío a domicilio</option></select></label><label class="campo">Pago<select name="Pago"><option>Transferencia</option><option>Efectivo</option><option>Mercado Pago</option><option>Tarjeta</option></select></label>` : "") + D.campos.map(c=>`<label class="campo">${esc(c[0])}<input name="${esc(c[0])}" type="${c[1]}" maxlength="120"></label>`).join("") + `<label class="campo">Tu nombre<input name="Nombre" autocomplete="given-name" maxlength="60"></label>`;
+const elegidos = () => cat ? Object.keys(cant).filter(i=>cant[i]).map(i=>({...D.items[i],q:cant[i],i})) : $$(".serv input:checked").map(x=>({...D.items[x.value],q:1}));
+function pintar(){
+  const e = elegidos(), t = e.reduce((a,x)=>a+(x.p||0)*x.q,0), pres = e.some(x=>!x.p);
+  $("items").innerHTML = e.length ? e.map(x=>`<div class="it"><span>${esc(x.n)}</span>${cat?`<div><button type="button" data-menos="${x.i}" aria-label="Quitar uno de ${esc(x.n)}">−</button>${x.q}<button type="button" data-mas="${x.i}" aria-label="Agregar uno de ${esc(x.n)}">+</button></div>`:"<i></i>"}<b>${x.p?pesos(x.p*x.q):"a ver"}</b></div>`).join("") : `<p class="nota" style="margin:0">${cat?"Todavía no agregaste productos.":"Elegí un servicio."}</p>`;
+  $("total").textContent = pres ? (t ? pesos(t)+" + presupuesto" : "A presupuestar") : pesos(t);
+  if (e.length) $("error").textContent = "";
+  return e;
+}
+$("form").addEventListener("click", ev => { const b = ev.target.closest("[data-mas],[data-menos]"); if(!b) return; const m = b.dataset.mas; if (m!==undefined) cant[m]=(cant[m]||0)+1; else cant[b.dataset.menos]--; pintar(); });
+$("form").addEventListener("change", ev => { if (ev.target.name==="cat") $$(".prod").forEach(p=>p.hidden = ev.target.value!=="Todo" && p.dataset.c!==ev.target.value); else pintar(); });
+$("form").addEventListener("submit", ev => {
+  ev.preventDefault(); const e = pintar();
+  if (!e.length){ $("error").textContent = cat ? "Agregá al menos un producto." : "Elegí al menos un servicio."; return; }
+  const l = [`Hola ${D.nombre}, quiero ${cat?"hacer un pedido":"pedir un turno"}.`, ...e.map(x=>"- "+(cat?x.q+" x ":"")+x.n+(x.p?" ("+pesos(x.p*x.q)+")":""))];
+  if (!cat) l.push("Día: "+val("dia")+", "+val("hora").toLowerCase());
+  l.push("Total: "+$("total").textContent);
+  $$("#campos input,#campos select").forEach(c=>{ if (c.value.trim()) l.push(c.name+": "+(c.type==="date"?c.value.split("-").reverse().join("/"):c.value.trim())); });
+  window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(l.join("\n")), "_blank", "noopener");
+});
+pintar();
+</script>
+</body>
+</html>
